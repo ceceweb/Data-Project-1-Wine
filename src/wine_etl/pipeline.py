@@ -5,6 +5,7 @@ Transform: label, combine, clean, and summarize average alcohol.
 Load: write the summary to a comma-separated CSV.
 """
 
+import argparse
 from pathlib import Path
 
 import pandas as pd
@@ -44,3 +45,37 @@ def summarize(df: pd.DataFrame) -> pd.DataFrame:
     )
     summary["avg_alcohol"] = summary["avg_alcohol"].round(2)
     return summary
+
+
+def transform(red: pd.DataFrame, white: pd.DataFrame) -> pd.DataFrame:
+    """Run all transformation steps and return the summary table."""
+    df = combine(red, white)
+    df = standardize_columns(df)
+    df = clean(df)
+    return summarize(df)
+
+
+def load(df: pd.DataFrame, path: Path) -> None:
+    """Write the summary DataFrame to a comma-separated CSV file."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
+
+
+def main() -> None:
+    """Run the full pipeline: extract both CSVs, transform, and load the summary."""
+    parser = argparse.ArgumentParser(description="Wine quality ETL pipeline")
+    parser.add_argument("--red", default="data/sample/red_sample.csv")
+    parser.add_argument("--white", default="data/sample/white_sample.csv")
+    parser.add_argument("--output", default="output/summary.csv")
+    args = parser.parse_args()
+
+    red = extract(args.red)
+    white = extract(args.white)
+    summary = transform(red, white)
+    load(summary, args.output)
+    print(f"Wrote {len(summary)} rows to {args.output}")
+
+
+if __name__ == "__main__":
+    main()   
