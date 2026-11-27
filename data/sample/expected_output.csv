@@ -1,0 +1,4 @@
+wine_type,quality,n_wines,avg_alcohol
+red,5,3,9.67
+red,6,1,9.8
+white,6,4,9.57
