@@ -1,7 +1,7 @@
 [project]
 name = "wine-etl"
 version = "0.1.0"
-description = "Add your description here"
+description = "ETL pipeline for the UCI Wine Quality dataset"
 readme = "README.md"
 authors = [
     { name = "Charlotte Webster", email = "yvw3nq@virginia.edu" }
