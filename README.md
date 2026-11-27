@@ -57,6 +57,22 @@ Elapsed time:   0.010 s
 ```bash
 docker run --rm wine-etl:0.1.0 pytest -v
 ```
+## Run without building (GitHub Container Registry)
+
+A prebuilt image (linux/amd64 and linux/arm64) is published at
+`ghcr.io/ceceweb/wine-etl:0.1.0`. The sample data is included in the image,
+so no clone or build is needed:
+
+```bash
+mkdir -p output
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/output:/app/output" ghcr.io/ceceweb/wine-etl:0.1.0
+```
+
+Run the tests from the published image:
+
+```bash
+docker run --rm ghcr.io/ceceweb/wine-etl:0.1.0 pytest -v
+```
 
 ## Expected output
 
