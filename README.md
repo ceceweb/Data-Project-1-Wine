@@ -37,7 +37,7 @@ docker build -t wine-etl:0.1.0 .
 
 ```bash
 mkdir -p output
-docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/output:/app/output" wine-etl:0.1.0
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/data:/app/data" -v "$(pwd)/output:/app/output" wine-etl:0.1.0
 ```
 
 Output is written to `output/summary.csv` on the host and remains after the container exits.
