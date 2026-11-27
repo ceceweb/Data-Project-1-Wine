@@ -42,6 +42,16 @@ docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/data:/app/data" -v "$(pwd)
 
 Output is written to `output/summary.csv` on the host and remains after the container exits.
 
+The pipeline prints run metrics. On the sample data:
+
+```
+Rows read:      11
+Rows rejected:  3 (duplicates or missing values)
+Rows kept:      8
+Rows written:   3 summary rows to output/summary.csv
+Elapsed time:   0.010 s
+```
+
 ## Run the tests
 
 ```bash

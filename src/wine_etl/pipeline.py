@@ -6,6 +6,7 @@ Load: write the summary to a comma-separated CSV.
 """
 
 import argparse
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -69,12 +70,20 @@ def main() -> None:
     parser.add_argument("--white", default="data/sample/white_sample.csv")
     parser.add_argument("--output", default="output/summary.csv")
     args = parser.parse_args()
+    start = time.perf_counter()
 
     red = extract(args.red)
     white = extract(args.white)
     summary = transform(red, white)
     load(summary, args.output)
-    print(f"Wrote {len(summary)} rows to {args.output}")
+
+    rows_read = len(red) + len(white)
+    rows_kept = int(summary["n_wines"].sum())
+    print(f"Rows read:      {rows_read}")
+    print(f"Rows rejected:  {rows_read - rows_kept} (duplicates or missing values)")
+    print(f"Rows kept:      {rows_kept}")
+    print(f"Rows written:   {len(summary)} summary rows to {args.output}")
+    print(f"Elapsed time:   {time.perf_counter() - start:.3f} s")
 
 
 if __name__ == "__main__":
